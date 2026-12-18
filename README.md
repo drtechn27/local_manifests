@@ -1,20 +1,13 @@
-# LineageOS 24.0 (Android 17) Local Manifests — Infinix HOT 40 Pro (`X6837`)
+# LineageOS 24.0 Local Manifests — Infinix HOT 40 Pro (`X6837`) [STAGING]
 
-Local manifest and bootstrap script for building **LineageOS 24.0** (`lineage_X6837-cp2a-userdebug`) for the **Infinix HOT 40 Pro (`X6837`, MT6789)**.
+This `staging` branch tracks `revision="staging"` on `drtechn27/*` device/vendor/kernel/IMS/Dolby repositories for testing upstream updates or experimental changes before promoting them to `lineage-24.0` (release).
 
-## Usage on Build Server
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/drtechn27/local_manifests/lineage-24.0/setup_server.sh | bash
-```
-
-Or run manually in your LineageOS build directory:
+## Usage on Build Server (Staging)
 
 ```bash
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
-git clone -b lineage-24.0 https://github.com/drtechn27/local_manifests.git .repo/local_manifests
-repo sync -c --no-clone-bundle --no-tags -j$(nproc)
-source build/envsetup.sh
-breakfast X6837
-mka bacon
+curl -fsSL https://raw.githubusercontent.com/drtechn27/local_manifests/staging/setup_server.sh | bash
 ```
+
+## Promoting Staging to Release (`lineage-24.0`)
+
+Once a `staging` build compiles and boots cleanly, merge or fast-forward each tested `staging` branch into `lineage-24.0` (via GitHub Pull Request or `git push`).
